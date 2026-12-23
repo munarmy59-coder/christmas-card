@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas 🎄</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    color: white;
+    text-align: center;
+    background: linear-gradient(160deg, #092c24, #124b38, #071c1a);
+    overflow-x: hidden;
+}
+
+.container {
+    padding: 55px 20px;
+    max-width: 600px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    color: #f8df9b;
+    font-size: 38px;
+    text-shadow: 0 0 15px #e7b957;
+}
+
+.subtitle {
+    font-size: 16px;
+    color: #e7e4d5;
+    letter-spacing: 2px;
+}
+
+.tree {
+    font-size: 115px;
+    margin: 20px 0;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { filter: drop-shadow(0 0 5px #f5d77b); }
+    to { filter: drop-shadow(0 0 25px #f5d77b); }
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 13px 23px;
+    margin: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    background: #c83d45;
+    color: white;
+    font-weight: bold;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+#letter {
+    display: none;
+    background: #fff8e9;
+    color: #315044;
+    border-radius: 18px;
+    padding: 25px;
+    margin-top: 25px;
+    line-height: 1.8;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.gift {
+    font-size: 65px;
+    cursor: pointer;
+    margin: 15px;
+    transition: transform .3s;
+}
+
+.gift:hover {
+    transform: scale(1.2) rotate(10deg);
+}
+
+.snow {
+    position: fixed;
+    top: -15px;
+    color: white;
+    pointer-events: none;
+    z-index: 1;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0.2;
+    }
+}
+
+.footer {
+    color: #d9d5c5;
+    font-size: 13px;
+    margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <p class="subtitle">✨ DECEMBER 25TH ✨</p>
+
+    <h1>Merry Christmas!</h1>
+
+    <p>May your Christmas be filled with love and happiness.</p>
+
+    <div class="tree">🎄</div>
+
+    <h2>Ho Ho Ho! 🎅</h2>
+
+    <p>I have a little surprise for you...</p>
+
+    <div class="gift" onclick="openGift()">🎁</div>
+
+    <p>Tap the gift to open your surprise!</p>
+
+    <button onclick="openLetter()">💌 Open your letter</button>
+
+    <button onclick="toggleMusic()" id="musicBtn">
+        🎵 Play music
+    </button>
+
+    <div id="letter">
+        <h2>Dear You ❤️</h2>
+
+        <p>
+            Merry Christmas! 🎄
+        </p>
+
+        <p>
+            I hope this special season brings you
+            lots of happiness, warm moments,
+            beautiful memories and endless smiles.
+        </p>
+
+        <p>
+            Thank you for being a special part
+            of my life.
+        </p>
+
+        <p>
+            Wishing you a wonderful Christmas
+            and a beautiful New Year! ❤️
+        </p>
+
+        <h3>With love,</h3>
+        <h3>Someone who cares about you 💗</h3>
+    </div>
+
+    <div class="footer">
+        Made with love ❤️ | Merry Christmas 2026
+    </div>
+
+</div>
+
+<audio id="music" loop>
+    <source src="christmas.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// Snow effect
+function createSnow() {
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+    snow.innerHTML = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = (10 + Math.random() * 15) + "px";
+    snow.style.animationDuration = (4 + Math.random() * 6) + "s";
+
+    document.body.appendChild(snow);
+
+    setTimeout(() => {
+        snow.remove();
+    }, 10000);
+}
+
+setInterval(createSnow, 180);
+
+// Open gift
+function openGift() {
+    alert("🎁 Surprise! Sending you a big Christmas hug! ❤️");
+}
+
+// Open letter
+function openLetter() {
+    const letter = document.getElementById("letter");
+
+    letter.style.display = "block";
+
+    letter.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+// Music
+function toggleMusic() {
+    const music = document.getElementById("music");
+    const btn = document.getElementById("musicBtn");
+
+    if (music.paused) {
+        music.play().then(() => {
+            btn.innerHTML = "🔇 Pause music";
+        }).catch(() => {
+            alert("Please check your music file!");
+        });
+    } else {
+        music.pause();
+        btn.innerHTML = "🎵 Play music";
+    }
+}
+
+</script>
+
+</body>
+</html>
